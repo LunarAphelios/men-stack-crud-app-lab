@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fruit Details</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('../partials/nav.ejs') %>
+  <h1>Bird Details</h1>
+  <h1><%= bird.name %></h1>
+
+  <img class="bird-photo" src="<%= bird.image %>" alt="<%= bird.name %>" width="200">
+
+  <% if (bird.isPet) { %>
+    <p>This bird can be acquired as a pet!</p>
+  <% } else { %>
+    <p>This bird cannot be acquired as a pet.</p>
+  <% } %>
+  <a href="/birds">Back to All Birds</a>
+</body>
+</html>

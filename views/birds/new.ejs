@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add A New Bird</title>
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+<body>
+    <%- include('../partials/nav.ejs') %>
+    <h1>Add a bird</h1>
+
+     <form action="/birds" method="POST">
+        <label for="name">Bird name:</label>
+        <input type="text" id="name" name="name" required>
+        <br />
+        <br />
+        <label for="image">Image URL:</label>
+        <input type="url" id="image" name="image" required>
+        <br />
+        <br />
+        <div>
+        <input type="checkbox" id="is-pet" name="isPet">
+        <label for="isPet">Can this bird become a pet?</label>
+        </div>
+        <br />
+        <br />
+        <button type="submit">Submit</button>
+    </form> 
+</body>
+</html>

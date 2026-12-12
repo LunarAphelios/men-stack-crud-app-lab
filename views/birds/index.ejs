@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Birds</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+     <%- include('../partials/nav.ejs') %>
+    <h1>View all birds</h1>
+
+    <% if (birds.length === 0) { %>
+  <p>No birds in the gallery yet. <a href="/birds/new">Add your first bird!</a></p>
+<% } %>
+
+    <% birds.forEach((bird) => { %>
+    <a href="/birds/<%= bird._id %>">
+      <article class="bird-card">
+        <img src="<%= bird.image %>" alt="<%= bird.name %>" >
+        <h2><%= bird.name %></h2>
+      </article>
+    </a>
+    <% }) %>
+    
+
+</body>
+</html>
