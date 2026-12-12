@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fruit Details</title>
+  <title>Bird Details</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -18,6 +18,18 @@
   <% } else { %>
     <p>This bird cannot be acquired as a pet.</p>
   <% } %>
+
+    <a href="/birds/<%= bird._id%>/edit">Edit Bird</a> 
+    <br />
+    <br />
+    <br />
+
+  <form action="/birds/<%= bird._id %>?_method=DELETE" method="POST">
+
+        <button class="delete-button" type="submit">DELETE</button>
+  </form>
+  <br />
+  <br />
   <a href="/birds">Back to All Birds</a>
 </body>
 </html>

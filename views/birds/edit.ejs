@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Bird</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <%- include('../partials/nav.ejs') %>
+    <h1>Edit Bird</h1>
+
+    <form action="/birds/<%= bird._id %>?_method=PUT" method="POST">
+
+        <label for="name">Bird name:</label>
+        <input type="text" name="name" id="name" value="<%= bird.name %>">
+
+        <label for="image">Image URL:</label>
+        <input type="url" name="image" id="image" value="<%= bird.image %>">
+
+        <div>
+            <% if (bird.isPet === true) { %>
+                <input type="checkbox" name="isPet" id="is-pet" checked>
+            <% } else { %>
+                <input type="checkbox" name="isPet" id="is-pet">
+            <% } %>
+            <label for="is-pet">Can be acquired as a pet?</label>
+        </div>
+
+        <button type="submit">Edit Pet</button>
+    </form>
+</body>
+</html>
